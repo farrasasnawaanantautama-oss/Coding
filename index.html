@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rekapan chat awal kenal - desember • Juni – Desember 2026</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            skytheme: '#87CEFA',
+            velvet: '#0f172a',
+            plum: '#0369a1',
+            roseaccent: '#0284c7',
+            magentaglow: '#38bdf8',
+            blushsoft: '#e0f2fe',
+            waout: '#0284c7',
+            wain: '#ffffff',
+            wahead: '#0369a1',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Reset & Full-viewport Scroll Snap Architecture */
+    html, body {
+      height: 100%;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      background-color: #87CEFA;
+      color: #0f172a;
+      overflow: hidden; /* Dikunci sampai PIN 190626 berhasil dibuka */
+    }
+
+    #story-scroller {
+      height: 100vh;
+      width: 100%;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .story-slide {
+      min-height: 100vh;
+      width: 100%;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      padding: 4.25rem 1.25rem 2rem;
+      overflow-x: hidden;
+    }
+
+    /* Animasi getar saat PIN salah */
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-9px); }
+      40% { transform: translateX(9px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+    .shake-card {
+      animation: pinShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+    }
+
+    /* Kursor kedip untuk efek typewriter */
+    .type-cursor::after {
+      content: "|";
+      color: #0369a1;
+      margin-left: 3px;
+      animation: cursorBlink 0.85s infinite;
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* Transisi masuk konten tiap slide */
+    .slide-panel {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .story-slide.is-visible .slide-panel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animasi gelembung chat WhatsApp per slide */
+    .wa-msg {
+      opacity: 0;
+      transform: translateY(14px) scale(0.97);
+      transition: opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .story-slide.is-visible .wa-msg {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .story-slide.is-visible .wa-msg:nth-child(1) { transition-delay: 0.12s; }
+    .story-slide.is-visible .wa-msg:nth-child(2) { transition-delay: 0.28s; }
+    .story-slide.is-visible .wa-msg:nth-child(3) { transition-delay: 0.44s; }
+    .story-slide.is-visible .wa-msg:nth-child(4) { transition-delay: 0.60s; }
+    .story-slide.is-visible .wa-msg:nth-child(5) { transition-delay: 0.76s; }
+
+    /* Latar dalam kotak chat bergaya biru langit cerah */
+    .wa-canvas {
+      background-color: #e0f2fe;
+      background-image:
+        linear-gradient(to bottom, rgba(240, 249, 255, 0.88), rgba(224, 242, 254, 0.94)),
+        radial-gradient(circle at 85% 15%, rgba(135, 206, 250, 0.45), transparent 45%),
+        radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.3), transparent 45%);
+    }
+
+    /* Partikel hati & bintang melayang saat perayaan */
+    @keyframes riseParticle {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.75);
+        opacity: 1;
+      }
+      50% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-112vh) translateX(24px) rotate(340deg) scale(1.25);
+        opacity: 0;
+      }
+    }
+    .celebration-float {
+      position: fixed;
+      bottom: -36px;
+      pointer-events: none;
+      z-index: 95;
+      animation: riseParticle 4.2s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased bg-skytheme text-slate-900 selection:bg-sky-600/25 selection:text-slate-950">
+
+  <!-- Elemen Audio Lagu: Ganti atribut src dengan URL/file audio "her - JVKE feat. Annika Wells" -->
+  <audio id="bg-song-audio" loop preload="metadata">
+    <source src="her1.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- =====================================================================
+       1. LAYAR KUNCI PIN (PIN: 190626)
+       ===================================================================== -->
+  <div id="pin-lock-overlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center px-4 bg-[radial-gradient(circle_at_top,#e0f2fe_0%,#87CEFA_58%,#38bdf8_100%)] transition-all duration-700">
+    <div id="pin-card" class="w-full max-w-sm rounded-3xl bg-white/85 border border-white backdrop-blur-xl p-6 sm:p-7 shadow-2xl shadow-sky-900/20 text-center">
+      <div class="w-14 h-14 mx-auto mb-3.5 rounded-2xl bg-gradient-to-br from-sky-400/30 to-blue-500/20 border border-sky-400/50 flex items-center justify-center text-2xl">
+        🔐
+      </div>
+
+      <p class="text-[11px] uppercase tracking-[0.22em] text-sky-700 font-bold">Rekap Privat • 2026</p>
+      <h2 class="font-serif text-2xl font-bold text-slate-900 mt-1">Chat Awal Kenal</h2>
+      <p class="text-xs sm:text-sm text-slate-600 mt-1">Masukkan PIN 6 digit untuk membuka cerita</p>
+
+      <!-- Tampilan 6 Digit PIN (Titik + Angka) -->
+      <div id="pin-display" class="grid grid-cols-6 gap-2 my-5 max-w-[270px] mx-auto">
+        <div class="pin-slot h-11 rounded-xl bg-sky-100/80 border border-sky-300 flex flex-col items-center justify-center transition-all duration-200">
+          <span class="slot-char text-sm font-bold text-slate-900">•</span>
+        </div>
+        <div class="pin-slot h-11 rounded-xl bg-sky-100/80 border border-sky-300 flex flex-col items-center justify-center transition-all duration-200">
+          <span class="slot-char text-sm font-bold text-slate-900">•</span>
+        </div>
+        <div class="pin-slot h-11 rounded-xl bg-sky-100/80 border border-sky-300 flex flex-col items-center justify-center transition-all duration-200">
+          <span class="slot-char text-sm font-bold text-slate-900">•</span>
+        </div>
+        <div class="pin-slot h-11 rounded-xl bg-sky-100/80 border border-sky-300 flex flex-col items-center justify-center transition-all duration-200">
+          <span class="slot-char text-sm font-bold text-slate-900">•</span>
+        </div>
+        <div class="pin-slot h-11 rounded-xl bg-sky-100/80 border border-sky-300 flex flex-col items-center justify-center transition-all duration-200">
+          <span class="slot-char text-sm font-bold text-slate-900">•</span>
+        </div>
+        <div class="pin-slot h-11 rounded-xl bg-sky-100/80 border border-sky-300 flex flex-col items-center justify-center transition-all duration-200">
+          <span class="slot-char text-sm font-bold text-slate-900">•</span>
+        </div>
+      </div>
+
+      <!-- Pesan Error / Status PIN -->
+      <div id="pin-message" class="min-h-[20px] text-xs font-semibold text-rose-600 mb-3"></div>
+
+      <!-- Keypad Angka 0-9 + Backspace + Clear + Hint -->
+      <div class="grid grid-cols-3 gap-2.5 max-w-[270px] mx-auto select-none">
+        <button type="button" onclick="appendPin('1')" class="h-12 rounded-2xl bg-sky-50 hover:bg-sky-200/70 active:scale-95 border border-sky-200 hover:border-sky-400 text-base font-bold text-slate-900 transition">1</button>
+        <button type="button" onclick="appendPin('2')" class="h-12 rounded-2xl bg-sky-50 hover:bg-sky-200/70 active:scale-95 border border-sky-200 hover:border-sky-400 text-base font-bold text-slate-900 transition">2</button>
+        <button type="button" onclick="appendPin('3')" class="h-12 rounded-2xl bg-sky-50 hover:bg-sky-200/70 active:scale-95 border border-sky-200 hover:border-sky-400 text-base font-bold text-slate-900 transition">3</button>
+        <button type="button" onclick="appendPin('4')" class="h-12 rounded-2xl bg-sky-50 hover:bg-sky-200/70 active:scale-95 border border-sky-200 hover:border-sky-400 text-base font-bold text-slate-900 transition">4</button>
+        <button type="button" onclick="appendPin('5')" class="h-12 rounded-2xl bg-sky-50 hover:bg-sky-200/70 active:scale-95 border border-sky-200 hover:border-sky-400 text-base font-bold text-slate-900 transition">5</button>
+        <button type="button" onclick="appendPin('6')" class="h-12 rounded-2xl bg-sky-50 hover:bg-sky-200/70 active:scale-95 border border-sky-200 hover:border-sky-400 text-base font-bold text-slate-900 transition">6</button>
+        <button type="button" onclick="appendPin('7')" class="h-12 rounded-2xl bg-sky-50 hover:bg-sky-200/70 active:scale-95 border border-sky-200 hover:border-sky-400 text-base font-bold text-slate-900 transition">7</button>
+        <button type="button" onclick="appendPin('8')" class="h-12 rounded-2xl bg-sky-50 hover:bg-sky-200/70 active:scale-95 border border-sky-200 hover:border-sky-400 text-base font-bold text-slate-900 transition">8</button>
+        <button type="button" onclick="appendPin('9')" class="h-12 rounded-2xl bg-sky-50 hover:bg-sky-200/70 active:scale-95 border border-sky-200 hover:border-sky-400 text-base font-bold text-slate-900 transition">9</button>
+
+        <button type="button" onclick="clearPin()" class="h-12 rounded-2xl bg-slate-100 hover:bg-slate-200 active:scale-95 border border-slate-300 text-xs font-semibold text-slate-700 transition">
+          Clear
+        </button>
+        <button type="button" onclick="appendPin('0')" class="h-12 rounded-2xl bg-sky-50 hover:bg-sky-200/70 active:scale-95 border border-sky-200 hover:border-sky-400 text-base font-bold text-slate-900 transition">0</button>
+        <button type="button" onclick="backspacePin()" aria-label="Hapus digit" class="h-12 rounded-2xl bg-sky-500/20 hover:bg-sky-500/30 active:scale-95 border border-sky-400 text-sm font-bold text-sky-900 transition">
+          ⌫
+        </button>
+      </div>
+
+      <!-- Tombol Hint yang mengisi 190626 secara otomatis -->
+      <div class="mt-4">
+        <button type="button" onclick="fillPinHint()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400 text-xs font-semibold text-sky-900 transition active:scale-95">
+          <span>💡 Hint</span>
+          <span class="text-sky-800/80 font-normal">• Isi otomatis (190626)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       2. KONTROL NAVIGASI, PEMUTAR LAGU & DOT INDICATOR SAMPING
+       ===================================================================== -->
+  <!-- Progress Bar Atas -->
+  <div class="fixed top-0 left-0 w-full h-1.5 bg-white/40 z-40">
+    <div id="scroll-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 transition-all duration-300"></div>
+  </div>
+
+  <!-- Indikator Slide Aktif (Kiri Atas) -->
+  <div class="fixed top-3.5 left-3.5 sm:left-5 z-40 px-3.5 py-1.5 rounded-full bg-white/85 border border-sky-300 backdrop-blur-md text-xs font-bold text-sky-950 flex items-center gap-2 shadow-md">
+    <span class="w-2 h-2 rounded-full bg-sky-600 animate-pulse"></span>
+    <span id="slide-badge-text">Slide 0 • Intro</span>
+  </div>
+
+  <!-- Tombol Toggle Lagu: her - JVKE feat. Annika Wells (Kanan Atas) -->
+  <button type="button" onclick="toggleSongPlayback()" title="her - JVKE feat. Annika Wells" class="fixed top-3.5 right-3.5 sm:right-5 z-40 px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white border border-sky-300 backdrop-blur-md text-xs font-bold text-sky-950 flex items-center gap-2 shadow-md transition active:scale-95 max-w-[210px] sm:max-w-xs">
+    <span id="song-icon">🎵</span>
+    <span id="song-label" class="truncate">her — JVKE feat. Annika Wells</span>
+  </button>
+
+  <!-- Side Dot Navigation (Slide 0 s/d Slide 8) -->
+  <aside aria-label="Navigasi Slide" class="fixed right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-40 flex flex-col gap-2.5">
+    <button type="button" onclick="scrollToSlide(0)" class="side-dot group flex items-center justify-end" title="Intro">
+      <span class="hidden md:inline-block mr-2 px-2 py-0.5 rounded bg-slate-900/90 text-[10px] text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">Intro</span>
+      <span class="dot-pill w-2.5 h-2.5 rounded-full bg-sky-700 scale-125 transition-all"></span>
+    </button>
+    <button type="button" onclick="scrollToSlide(1)" class="side-dot group flex items-center justify-end" title="Juni 2026">
+      <span class="hidden md:inline-block mr-2 px-2 py-0.5 rounded bg-slate-900/90 text-[10px] text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">Juni</span>
+      <span class="dot-pill w-2.5 h-2.5 rounded-full bg-slate-900/25 hover:bg-sky-700/60 transition-all"></span>
+    </button>
+    <button type="button" onclick="scrollToSlide(2)" class="side-dot group flex items-center justify-end" title="Juli 2026">
+      <span class="hidden md:inline-block mr-2 px-2 py-0.5 rounded bg-slate-900/90 text-[10px] text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">Juli</span>
+      <span class="dot-pill w-2.5 h-2.5 rounded-full bg-slate-900/25 hover:bg-sky-700/60 transition-all"></span>
+    </button>
+    <button type="button" onclick="scrollToSlide(3)" class="side-dot group flex items-center justify-end" title="Agustus 2026">
+      <span class="hidden md:inline-block mr-2 px-2 py-0.5 rounded bg-slate-900/90 text-[10px] text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">Agustus</span>
+      <span class="dot-pill w-2.5 h-2.5 rounded-full bg-slate-900/25 hover:bg-sky-700/60 transition-all"></span>
+    </button>
+    <button type="button" onclick="scrollToSlide(4)" class="side-dot group flex items-center justify-end" title="September 2026">
+      <span class="hidden md:inline-block mr-2 px-2 py-0.5 rounded bg-slate-900/90 text-[10px] text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">September</span>
+      <span class="dot-pill w-2.5 h-2.5 rounded-full bg-slate-900/25 hover:bg-sky-700/60 transition-all"></span>
+    </button>
+    <button type="button" onclick="scrollToSlide(5)" class="side-dot group flex items-center justify-end" title="Oktober 2026">
+      <span class="hidden md:inline-block mr-2 px-2 py-0.5 rounded bg-slate-900/90 text-[10px] text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">Oktober</span>
+      <span class="dot-pill w-2.5 h-2.5 rounded-full bg-slate-900/25 hover:bg-sky-700/60 transition-all"></span>
+    </button>
+    <button type="button" onclick="scrollToSlide(6)" class="side-dot group flex items-center justify-end" title="November 2026">
+      <span class="hidden md:inline-block mr-2 px-2 py-0.5 rounded bg-slate-900/90 text-[10px] text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">November</span>
+      <span class="dot-pill w-2.5 h-2.5 rounded-full bg-slate-900/25 hover:bg-sky-700/60 transition-all"></span>
+    </button>
+    <button type="button" onclick="scrollToSlide(7)" class="side-dot group flex items-center justify-end" title="Desember 2026">
+      <span class="hidden md:inline-block mr-2 px-2 py-0.5 rounded bg-slate-900/90 text-[10px] text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">Desember</span>
+      <span class="dot-pill w-2.5 h-2.5 rounded-full bg-slate-900/25 hover:bg-sky-700/60 transition-all"></span>
+    </button>
+    <button type="button" onclick="scrollToSlide(8)" class="side-dot group flex items-center justify-end" title="To Be Continued">
+      <span class="hidden md:inline-block mr-2 px-2 py-0.5 rounded bg-slate-900/90 text-[10px] text-white opacity-0 group-hover:opacity-100 transition pointer-events-none">Penutup</span>
+      <span class="dot-pill w-2.5 h-2.5 rounded-full bg-slate-900/25 hover:bg-sky-700/60 transition-all"></span>
+    </button>
+  </aside>
+
+  <!-- =====================================================================
+       3. STORY CONTAINER (SLIDE 0 INTRO + 7 SLIDE BULANAN + SLIDE 8 ENDING)
+       ===================================================================== -->
+  <main id="story-scroller">
+
+    <!-- SLIDE 0: INTRO & TYPING -->
+    <section data-badge="Slide 0 • Intro 2026" class="story-slide bg-[radial-gradient(ellipse_at_top,#e0f2fe_0%,#87CEFA_62%,#5bbcf8_100%)]">
+      <div class="slide-panel max-w-2xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/80 border border-sky-300 text-sky-900 text-xs font-bold tracking-wider uppercase mb-5 shadow-sm">
+          <span>☁️ Juni – Desember 2026</span>
+          <span>•</span>
+          <span>Awal Kenal</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold leading-tight min-h-[4.2rem] sm:min-h-[5.5rem] flex items-center justify-center">
+          <span id="intro-typewriter" class="type-cursor bg-gradient-to-r from-slate-900 via-sky-900 to-blue-800 bg-clip-text text-transparent"></span>
+        </h1>
+
+        <p class="text-slate-800 text-sm sm:text-base max-w-lg mx-auto leading-relaxed mt-3 mb-7 font-medium">
+          Rekap obrolan <strong class="text-sky-950 font-bold">Chat Awal Kenal</strong> dari Juni sampai Desember 2026—penuh canda, polah random, kejujuran, sampai cerita yang masih terus berlanjut.
+        </p>
+
+        <!-- Live Elapsed Time Counter Sejak 19 Juni 2026 -->
+        <div class="grid grid-cols-4 gap-2 sm:gap-3.5 max-w-md mx-auto mb-7">
+          <div class="rounded-2xl bg-white/80 border border-white p-3 backdrop-blur-md shadow-md">
+            <div id="elapsed-days" class="text-xl sm:text-3xl font-extrabold text-sky-700">0</div>
+            <div class="text-[10px] sm:text-xs text-slate-600 font-semibold uppercase mt-1">Hari</div>
+          </div>
+          <div class="rounded-2xl bg-white/80 border border-white p-3 backdrop-blur-md shadow-md">
+            <div id="elapsed-hours" class="text-xl sm:text-3xl font-extrabold text-blue-700">00</div>
+            <div class="text-[10px] sm:text-xs text-slate-600 font-semibold uppercase mt-1">Jam</div>
+          </div>
+          <div class="rounded-2xl bg-white/80 border border-white p-3 backdrop-blur-md shadow-md">
+            <div id="elapsed-mins" class="text-xl sm:text-3xl font-extrabold text-cyan-700">00</div>
+            <div class="text-[10px] sm:text-xs text-slate-600 font-semibold uppercase mt-1">Menit</div>
+          </div>
+          <div class="rounded-2xl bg-white/80 border border-white p-3 backdrop-blur-md shadow-md">
+            <div id="elapsed-secs" class="text-xl sm:text-3xl font-extrabold text-indigo-700">00</div>
+            <div class="text-[10px] sm:text-xs text-slate-600 font-semibold uppercase mt-1">Detik</div>
+          </div>
+        </div>
+
+        <button type="button" onclick="scrollToSlide(1)" class="px-6 py-3 rounded-full bg-gradient-to-r from-sky-700 to-blue-700 text-white font-bold text-xs sm:text-sm shadow-lg shadow-sky-900/25 hover:brightness-110 active:scale-95 transition">
+          Scroll ke Bawah • Mulai Juni ↓
+        </button>
+      </div>
+    </section>
+
+    <!-- SLIDE 1: JUNI 2026 -->
+    <section data-badge="Slide 1 • Juni 2026" class="story-slide bg-[radial-gradient(circle_at_20%_25%,#bae6fd_0%,#87CEFA_65%)]">
+      <div class="slide-panel w-full max-w-4xl mx-auto grid md:grid-cols-2 gap-6 items-center">
+        <div class="text-left space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/80 border border-sky-300 text-sky-900 text-xs font-bold uppercase tracking-wider shadow-sm">
+            Juni 2026 • Awal Obrolan
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
+            Awal Kenal
+          </h2>
+          <p class="text-slate-800 text-xs sm:text-sm leading-relaxed">
+            Pada <strong>19 Juni 2026</strong>, Awal cuma pingin jadiin temen ngobrol pas MPLS.
+            Keileng aku dadikno kancaku ben iso kenalan mbi kue🤣🤣
+            <code class="text-sky-900 bg-white/60 px-1.5 py-0.5 rounded font-semibold">nama_jurusan</code>-kue sempat hampir pakai nama
+            <strong class="text-sky-950">"bagas"</strong>, untung tak ingetin.
+          </p>
+          <div onclick="this.classList.toggle('ring-2'); this.classList.toggle('ring-sky-600')" class="cursor-pointer p-3.5 rounded-2xl bg-white/80 border border-white shadow-sm transition">
+            <div class="text-xs font-bold text-sky-800">✨ Highlight Juni (Klik untuk tandai)</div>
+            <div class="text-xs text-slate-700 mt-1">
+              "mau ape ta ganti jeneng bagas" iku 🤗" &amp; "JIR? medeni nee • kejam sblm waktunya".
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Bubble Box -->
+        <div class="w-full max-w-sm mx-auto rounded-3xl overflow-hidden border border-white shadow-xl">
+          <div class="bg-wahead px-4 py-2.5 flex items-center justify-between border-b border-sky-500/30">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-sky-400/30 border border-sky-200 flex items-center justify-center text-white font-bold text-xs">H</div>
+              <div>
+                <div class="text-xs font-bold text-white">Husna</div>
+                <div class="text-[10px] text-sky-100">19–20 Juni 2026</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold text-sky-950 bg-sky-200 px-2.5 py-0.5 rounded-full">Juni</span>
+          </div>
+          <div class="wa-canvas p-3.5 space-y-2.5 text-xs">
+            <div class="wa-msg text-center">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-white/90 text-[10px] text-sky-900 font-medium shadow-sm">
+                ⏱️ 19 Juni 2026 • Husna menonaktifkan pesan sementara
+              </span>
+            </div>
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <div class="border-l-2 border-sky-200 pl-2 mb-1 text-[10px] text-sky-100 bg-black/15 rounded py-0.5">
+                <strong>Husna:</strong> aku akuntansi ras
+              </div>
+              <p>Lak koyok kancaku barang jipok akutansi</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">16.04 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>mau ape ta ganti jeneng bagas" iku 🤗 • ga ta woco lengkap</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">21.59</span>
+            </div>
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <p>Nek Ra di ganti jare di kick Seko grub</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">22.02 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>JIR? medeni nee • kejam sblm waktunya</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">22.10</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: JULI 2026 -->
+    <section data-badge="Slide 2 • Juli 2026" class="story-slide bg-[radial-gradient(circle_at_80%_25%,#bae6fd_0%,#87CEFA_65%)]">
+      <div class="slide-panel w-full max-w-4xl mx-auto grid md:grid-cols-2 gap-6 items-center">
+        <div class="text-left space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/80 border border-sky-300 text-sky-900 text-xs font-bold uppercase tracking-wider shadow-sm">
+            Juli 2026 • Candaan Nilai TKA
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
+            Skor TKA 84 vs 77
+          </h2>
+          <p class="text-slate-800 text-xs sm:text-sm leading-relaxed">
+            Alasan hoki ngerjain sambil merem vs pencet asal sampai 40 bikin obrolan kita cair dengan tawa dan stiker.
+          </p>
+          <div onclick="this.classList.toggle('ring-2'); this.classList.toggle('ring-sky-600')" class="cursor-pointer p-3.5 rounded-2xl bg-white/80 border border-white shadow-sm transition">
+            <div class="text-xs font-bold text-sky-800">📝 Catatan Juli</div>
+            <div class="text-xs text-slate-700 mt-1">
+              "pret ah, iyo iku mencet tp bariku mok teliti neh" — ngakunya asal, nyatanya diteliti juga!
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Bubble Box -->
+        <div class="w-full max-w-sm mx-auto rounded-3xl overflow-hidden border border-white shadow-xl">
+          <div class="bg-wahead px-4 py-2.5 flex items-center justify-between border-b border-sky-500/30">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-sky-400/30 border border-sky-200 flex items-center justify-center text-white font-bold text-xs">H</div>
+              <div>
+                <div class="text-xs font-bold text-white">Husna</div>
+                <div class="text-[10px] text-sky-100">Juli 2026 • 10.10</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold text-sky-950 bg-sky-200 px-2.5 py-0.5 rounded-full">Juli</span>
+          </div>
+          <div class="wa-canvas p-3.5 space-y-2.5 text-xs">
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <div class="border-l-2 border-sky-200 pl-2 mb-1 text-[10px] text-sky-100 bg-black/15 rounded py-0.5">
+                <strong>Husna:</strong> tp nk tnn yo aamiin si
+              </div>
+              <p>Yo tenan lah bijimu wae 84, aku 77 🤣</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">10.10 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>😭😭😭<br>mtk ku msoku hoki<br>soale aku garap karo merem</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">10.15</span>
+            </div>
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <p>Aku angger tak penceti ntok 40</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">10.16 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>pret ah, iyo iku mencet tp bariku mok teliti neh</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">10.18</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: AGUSTUS 2026 -->
+    <section data-badge="Slide 3 • Agustus 2026" class="story-slide bg-[radial-gradient(circle_at_25%_75%,#bae6fd_0%,#87CEFA_65%)]">
+      <div class="slide-panel w-full max-w-4xl mx-auto grid md:grid-cols-2 gap-6 items-center">
+        <div class="text-left space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/80 border border-sky-300 text-sky-900 text-xs font-bold uppercase tracking-wider shadow-sm">
+            Agustus 2026 • Investigasi Malam
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
+            Awal Abid ketahuan
+          </h2>
+          <p class="text-slate-800 text-xs sm:text-sm leading-relaxed">
+            Bahas soal Abid yang punya banyak foto dan video ytta membuat kue reaksi heboh: <span class="text-sky-950 font-bold">"WEDOK E KOK KOLU"</span> dan <span class="text-sky-950 font-bold">"NK NGNE IKI MESTI MBERUH TNN"</span>.
+          </p>
+          <div onclick="this.classList.toggle('ring-2'); this.classList.toggle('ring-sky-600')" class="cursor-pointer p-3.5 rounded-2xl bg-white/80 border border-white shadow-sm transition">
+            <div class="text-xs font-bold text-sky-800">🔎 Highlight Agustus</div>
+            <div class="text-xs text-slate-700 mt-1">
+              "onok video, onok foto banyak lah" → dibalas "sialan 😭😭😭 WEDOK E KOK KOLU".
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Bubble Box -->
+        <div class="w-full max-w-sm mx-auto rounded-3xl overflow-hidden border border-white shadow-xl">
+          <div class="bg-wahead px-4 py-2.5 flex items-center justify-between border-b border-sky-500/30">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-sky-400/30 border border-sky-200 flex items-center justify-center text-white font-bold text-xs">H</div>
+              <div>
+                <div class="text-xs font-bold text-white">Husna</div>
+                <div class="text-[10px] text-sky-100">Agustus 2026 • 21.44</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold text-sky-950 bg-sky-200 px-2.5 py-0.5 rounded-full">Agustus</span>
+          </div>
+          <div class="wa-canvas p-3.5 space-y-2.5 text-xs">
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <div class="border-l-2 border-sky-200 pl-2 mb-1 text-[10px] text-sky-100 bg-black/15 rounded py-0.5">
+                <strong>Husna:</strong> wedok e sp?
+              </div>
+              <p>emboh jeneng kontak e "Amel orang Semarang" kok<br>malah ono vidio barang hare</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">21.44 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>NK NGNE IKI MESTI MBERUH TNN<br>yakin aku • HI??</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">21.45</span>
+            </div>
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <p>onok video, onok foto banyak lah</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">21.45 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>sialan😭😭😭<br>WEDOK E KOK KOLU</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">21.45</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SEPTEMBER 2026 -->
+    <section data-badge="Slide 4 • September 2026" class="story-slide bg-[radial-gradient(circle_at_75%_30%,#bae6fd_0%,#87CEFA_65%)]">
+      <div class="slide-panel w-full max-w-4xl mx-auto grid md:grid-cols-2 gap-6 items-center">
+        <div class="text-left space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/80 border border-sky-300 text-sky-900 text-xs font-bold uppercase tracking-wider shadow-sm">
+            September 2026 • Candaan &amp; Jodohin sama Zaki
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
+            Jodoh-Jodohan Zaki &amp; "Saling Melengkapi"
+          </h2>
+          <p class="text-slate-800 text-xs sm:text-sm leading-relaxed">
+            Pas disini masih belum ada rasa dan cuma nganggep temen
+            jadi tak jodohin sama Zaki <span class="text-sky-950 font-bold">eh ternyata yang suka malah aku😁</span>.
+          </p>
+          <div onclick="this.classList.toggle('ring-2'); this.classList.toggle('ring-sky-600')" class="cursor-pointer p-3.5 rounded-2xl bg-white/80 border border-white shadow-sm transition">
+            <div class="text-xs font-bold text-sky-800">🎙️ Dinamika September</div>
+            <div class="text-xs text-slate-700 mt-1">
+              "single yo ojo di tawar'i" → "saling melengkapi • nah ngno".
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Bubble Box -->
+        <div class="w-full max-w-sm mx-auto rounded-3xl overflow-hidden border border-white shadow-xl">
+          <div class="bg-wahead px-4 py-2.5 flex items-center justify-between border-b border-sky-500/30">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-sky-400/30 border border-sky-200 flex items-center justify-center text-white font-bold text-xs">H</div>
+              <div>
+                <div class="text-xs font-bold text-white">Husna</div>
+                <div class="text-[10px] text-sky-100">September 2026 • 20.18</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold text-sky-950 bg-sky-200 px-2.5 py-0.5 rounded-full">September</span>
+          </div>
+          <div class="wa-canvas p-3.5 space-y-2.5 text-xs">
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <p>zaki iku ancen apik le wonge<br>cocok kue karo wonge nawane</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">20.18 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>EMOH AH • aku iki ape single yo • ojo di tawar"i</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">20.21</span>
+            </div>
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <p>gak gak sido cocok, zaki wonge mueneng an pol, kue polahem koyok jaran</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">20.30 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <div class="flex items-center gap-2 bg-sky-100 px-2.5 py-1 rounded-xl mb-1 text-[11px] text-sky-900 font-semibold">
+                <span>▶️</span>
+                <span class="tracking-widest">ılılılılılılılı</span>
+                <span>0:08</span>
+              </div>
+              <p>saling melengkapi • nah ngno</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">20.32</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: OKTOBER 2026 (Fotbar, real friend, dan saling ledek santai) -->
+    <section data-badge="Slide 5 • Oktober 2026" class="story-slide bg-[radial-gradient(circle_at_30%_30%,#bae6fd_0%,#87CEFA_65%)]">
+      <div class="slide-panel w-full max-w-4xl mx-auto grid md:grid-cols-2 gap-6 items-center">
+        <div class="text-left space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/80 border border-sky-300 text-sky-900 text-xs font-bold uppercase tracking-wider shadow-sm">
+            Oktober 2026 • Fotbar &amp; Real Friend
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
+            Obrolan Fotbar, Real Friend &amp; Saling Ledek
+          </h2>
+          <p class="text-slate-800 text-xs sm:text-sm leading-relaxed">
+            Memasuki Oktober, obrolan soal Zaki dan Shindy yang <strong class="text-sky-950">fotbar</strong>, walaupun hanya berstatus <span class="text-sky-950 font-bold">real friend</span>, yang padahal Zaki sama Shindy pacaran pas itu.
+          </p>
+          <div onclick="this.classList.toggle('ring-2'); this.classList.toggle('ring-sky-600')" class="cursor-pointer p-3.5 rounded-2xl bg-white/80 border border-white shadow-sm transition">
+            <div class="text-xs font-bold text-sky-800">📸 Highlight Oktober</div>
+            <div class="text-xs text-slate-700 mt-1">
+              "fotbar iku lo... dadi real friend" → "eeeee soal fotbar tak kiro opo".
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Bubble Box -->
+        <div class="w-full max-w-sm mx-auto rounded-3xl overflow-hidden border border-white shadow-xl">
+          <div class="bg-wahead px-4 py-2.5 flex items-center justify-between border-b border-sky-500/30">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-sky-400/30 border border-sky-200 flex items-center justify-center text-white font-bold text-xs">H</div>
+              <div>
+                <div class="text-xs font-bold text-white">Husna</div>
+                <div class="text-[10px] text-sky-100">Oktober 2026 • 10.13</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold text-sky-950 bg-sky-200 px-2.5 py-0.5 rounded-full">Oktober</span>
+          </div>
+          <div class="wa-canvas p-3.5 space-y-2.5 text-xs">
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>fotbar iku lo... kyo nk dipikir lp yo aku isin</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">10.13</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>trs lah cwo e sindy ga karo sg diajak fotbar, dadi real friend</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">10.13</span>
+            </div>
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <p>eeeee soal fotbar tak kiro opo</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">10.14 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>hm iyo • he'e a cuk? • ngeyel sih kw</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">10.16</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: NOVEMBER 2026 ("aku nyaman konconan") -->
+    <section data-badge="Slide 6 • November 2026" class="story-slide bg-[radial-gradient(circle_at_70%_70%,#bae6fd_0%,#87CEFA_65%)]">
+      <div class="slide-panel w-full max-w-4xl mx-auto grid md:grid-cols-2 gap-6 items-center">
+        <div class="text-left space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/80 border border-sky-300 text-sky-900 text-xs font-bold uppercase tracking-wider shadow-sm">
+            November 2026 • Kejujuran &amp; Nyaman
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
+            Momen Jujur "aku nyaman konconan"
+          </h2>
+          <p class="text-slate-800 text-xs sm:text-sm leading-relaxed">
+            Mulai bulan November tiba-tiba ae aku merasa seneng kue, jujur keroso sakit tapi mek sitik pas kue kondo
+            <strong class="text-sky-950">"aku nyaman konconan"</strong>.
+          </p>
+          <div onclick="this.classList.toggle('ring-2'); this.classList.toggle('ring-sky-600')" class="cursor-pointer p-3.5 rounded-2xl bg-white/80 border border-white shadow-sm transition">
+            <div class="text-xs font-bold text-sky-800">💬 Highlight November</div>
+            <div class="text-xs text-slate-700 mt-1">
+              "ga brmksd gae kw loro ati yo ras, tp kek bener" aku nyaman konconan" → "iyo wes nyantai".
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Bubble Box -->
+        <div class="w-full max-w-sm mx-auto rounded-3xl overflow-hidden border border-white shadow-xl">
+          <div class="bg-wahead px-4 py-2.5 flex items-center justify-between border-b border-sky-500/30">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-sky-400/30 border border-sky-200 flex items-center justify-center text-white font-bold text-xs">H</div>
+              <div>
+                <div class="text-xs font-bold text-white">Husna</div>
+                <div class="text-[10px] text-sky-100">November 2026 • 20.29</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold text-sky-950 bg-sky-200 px-2.5 py-0.5 rounded-full">November</span>
+          </div>
+          <div class="wa-canvas p-3.5 space-y-2.5 text-xs">
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <p>sing tak senengi iku asline kue🤣🤣, sorry yo ingkar janji dewe😁</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">20.29 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>trs ape pie? ojo jak aku sng aneh² lo ya, aku nyaman konconan</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">20.40</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>ga brmksd gae kw loro ati yo ras, tp kek bener" aku nyaman konconan</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">21.14</span>
+            </div>
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <p>iyo wes nyantai • lagi bar mangan aku mangkane lagi tak bales 🤣</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">21.31 ✓✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: DESEMBER 2026 (Sindiran "just friend", AHAHAHA, sitik STOP, nuansa akhir tahun) -->
+    <section data-badge="Slide 7 • Desember 2026" class="story-slide bg-[radial-gradient(circle_at_25%_25%,#bae6fd_0%,#87CEFA_65%)]">
+      <div class="slide-panel w-full max-w-4xl mx-auto grid md:grid-cols-2 gap-6 items-center">
+        <div class="text-left space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-white/80 border border-sky-300 text-sky-900 text-xs font-bold uppercase tracking-wider shadow-sm">
+            Desember 2026 • Sindiran Just Friend &amp; Akhir Tahun
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-slate-900 leading-snug">
+            Sindiran "just friend" di Penghujung Tahun
+          </h2>
+          <p class="text-slate-800 text-xs sm:text-sm leading-relaxed">
+            Di bulan Desember, obrolan tengah malam setelah aku nonton film 3726 MDPL gak sengaja kue kesindir soal <strong class="text-sky-950">"just friend"</strong> yang langsung disambut tawa <span class="text-sky-950 font-bold">"AHAHAHA"</span> dan pengakuan <span class="text-sky-950 font-bold">"sitik • STOP"</span>—menutup tahun dengan nuansa hangat yang masih berlanjut sampai sekarang.
+          </p>
+          <div onclick="this.classList.toggle('ring-2'); this.classList.toggle('ring-sky-600')" class="cursor-pointer p-3.5 rounded-2xl bg-white/80 border border-white shadow-sm transition">
+            <div class="text-xs font-bold text-sky-800">🎄 Nuansa Desember 2026</div>
+            <div class="text-xs text-slate-700 mt-1">
+              "eeeee aku roh koyok e, iku kue kesindir soal just friend?" → "AHAHAHA 😭 • sitik • STOP".
+            </div>
+          </div>
+        </div>
+
+        <!-- WhatsApp Bubble Box -->
+        <div class="w-full max-w-sm mx-auto rounded-3xl overflow-hidden border border-white shadow-xl">
+          <div class="bg-wahead px-4 py-2.5 flex items-center justify-between border-b border-sky-500/30">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-sky-400/30 border border-sky-200 flex items-center justify-center text-white font-bold text-xs">H</div>
+              <div>
+                <div class="text-xs font-bold text-white">Husna</div>
+                <div class="text-[10px] text-sky-100">Desember 2026 • 00.01</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold text-sky-950 bg-sky-200 px-2.5 py-0.5 rounded-full">Desember</span>
+          </div>
+          <div class="wa-canvas p-3.5 space-y-2.5 text-xs">
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <p>ketok e kok iyo<br>eeeee aku roh koyok e, iku kue kesindir soal just friend? aku ngawur sih iki</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">00.01 ✓✓</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>hm? AHAHAHA</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">00.03</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[75%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p class="text-lg">😭</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">00.03</span>
+            </div>
+            <div class="wa-msg bg-wain mr-auto max-w-[85%] p-2.5 rounded-2xl rounded-tl-sm text-slate-800 border border-sky-200 shadow-sm">
+              <p>sitik • STOP</p>
+              <span class="block text-[9px] text-right text-slate-400 mt-0.5">00.04</span>
+            </div>
+            <div class="wa-msg bg-waout ml-auto max-w-[85%] p-2.5 rounded-2xl rounded-tr-sm text-white shadow-sm">
+              <p>sitik maksute? kesibdir sitik opoo bener sitik</p>
+              <span class="block text-[9px] text-right text-sky-100 mt-0.5">00.04 ✓✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: CLOSING / ENDING ("To Be Continued...") -->
+    <section data-badge="Slide 8 • To Be Continued..." class="story-slide bg-[radial-gradient(ellipse_at_bottom,#e0f2fe_0%,#87CEFA_62%,#5bbcf8_100%)]">
+      <div class="slide-panel w-full max-w-2xl mx-auto text-center">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-white/85 border border-sky-300 text-sky-900 text-xs font-bold uppercase tracking-widest mb-4 shadow-sm">
+          To Be Continued...
+        </span>
+
+        <!-- Kalimat Penutup Utama dengan Animasi Typewriter -->
+        <h2 class="font-serif text-2xl sm:text-4xl md:text-[2.6rem] font-bold leading-snug min-h-[5.5rem] sm:min-h-[6.5rem] flex items-center justify-center px-2">
+          <span id="ending-typewriter" class="type-cursor bg-gradient-to-r from-slate-900 via-sky-900 to-blue-800 bg-clip-text text-transparent"></span>
+        </h2>
+
+        <p class="text-slate-800 text-xs sm:text-base max-w-lg mx-auto leading-relaxed mt-3 mb-7 font-medium">
+          Dari 19 Juni sampai Desember 2026, setiap chat, tawa, dan momen kecil punya tempatnya sendiri. Cerita ini belum selesai—masih ada banyak hari dan tawa yang siap berlanjut ke tahun depan.
+        </p>
+
+        <button type="button" onclick="triggerCelebration()" class="px-7 py-3.5 rounded-full bg-gradient-to-r from-sky-700 via-blue-700 to-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-sky-900/25 hover:brightness-110 active:scale-95 transition">
+          Rayakan &amp; Lanjut Tahun Depan ✨
+        </button>
+
+        <div id="celebration-caption" class="mt-4 min-h-[24px] text-xs sm:text-sm font-bold text-sky-950"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. PIN LOCK SCREEN LOGIC (PIN: 190626)
+    // =========================================================================
+    const TARGET_PIN = "190626";
+    let enteredPin = "";
+    let isUnlocked = false;
+
+    function renderPinSlots() {
+      const slots = document.querySelectorAll(".pin-slot");
+      slots.forEach((slot, index) => {
+        const charEl = slot.querySelector(".slot-char");
+        if (index < enteredPin.length) {
+          charEl.textContent = enteredPin[index];
+          slot.classList.remove("bg-sky-100/80", "border-sky-300");
+          slot.classList.add("bg-sky-500/25", "border-sky-600", "scale-105");
+        } else {
+          charEl.textContent = "•";
+          slot.classList.add("bg-sky-100/80", "border-sky-300");
+          slot.classList.remove("bg-sky-500/25", "border-sky-600", "scale-105");
+        }
+      });
+    }
+
+    function appendPin(digit) {
+      if (isUnlocked || enteredPin.length >= 6) return;
+      enteredPin += digit;
+      document.getElementById("pin-message").textContent = "";
+      renderPinSlots();
+
+      if (enteredPin.length === 6) {
+        setTimeout(checkPinCode, 180);
+      }
+    }
+
+    function backspacePin() {
+      if (isUnlocked || enteredPin.length === 0) return;
+      enteredPin = enteredPin.slice(0, -1);
+      document.getElementById("pin-message").textContent = "";
+      renderPinSlots();
+    }
+
+    function clearPin() {
+      if (isUnlocked) return;
+      enteredPin = "";
+      document.getElementById("pin-message").textContent = "";
+      renderPinSlots();
+    }
+
+    function fillPinHint() {
+      if (isUnlocked) return;
+      enteredPin = TARGET_PIN;
+      renderPinSlots();
+      document.getElementById("pin-message").className = "min-h-[20px] text-xs font-semibold text-sky-700 mb-3";
+      document.getElementById("pin-message").textContent = "Hint diterapkan (190626)...";
+      setTimeout(checkPinCode, 220);
+    }
+
+    function checkPinCode() {
+      const msgEl = document.getElementById("pin-message");
+      const cardEl = document.getElementById("pin-card");
+
+      if (enteredPin === TARGET_PIN) {
+        isUnlocked = true;
+        msgEl.className = "min-h-[20px] text-xs font-bold text-sky-700 mb-3";
+        msgEl.textContent = "PIN benar! Membuka cerita Juni – Desember 2026...";
+
+        const overlay = document.getElementById("pin-lock-overlay");
+        overlay.style.opacity = "0";
+        overlay.style.transform = "scale(1.04)";
+        overlay.style.pointerEvents = "none";
+
+        setTimeout(() => {
+          overlay.remove();
+          runIntroTypewriter();
+          startSongPlayback();
+        }, 650);
+      } else {
+        msgEl.className = "min-h-[20px] text-xs font-semibold text-rose-600 mb-3";
+        msgEl.textContent = "PIN kurang tepat! Coba lagi atau tekan tombol Hint.";
+        cardEl.classList.remove("shake-card");
+        void cardEl.offsetWidth;
+        cardEl.classList.add("shake-card");
+
+        setTimeout(() => {
+          enteredPin = "";
+          renderPinSlots();
+        }, 420);
+      }
+    }
+
+    // Dukungan keyboard angka/backspace saat lock screen tampil
+    window.addEventListener("keydown", (event) => {
+      if (isUnlocked) return;
+      if (event.key >= "0" && event.key <= "9") appendPin(event.key);
+      if (event.key === "Backspace") backspacePin();
+      if (event.key === "Escape") clearPin();
+    });
+
+    // =========================================================================
+    // 2. TYPEWRITER ANIMATION (INTRO & ENDING)
+    // =========================================================================
+    const introText = "gak kerasa udah akhir tahun...";
+    let introPos = 0;
+    let introStarted = false;
+
+    function runIntroTypewriter() {
+      if (introStarted) return;
+      introStarted = true;
+      const el = document.getElementById("intro-typewriter");
+
+      function step() {
+        if (introPos < introText.length) {
+          el.textContent += introText.charAt(introPos);
+          introPos++;
+          setTimeout(step, 85);
+        }
+      }
+      step();
+    }
+
+    const endingText = "Terimakasih udah mau jadi temen cerita dan buat aku jatuh cinta lagi";
+    let endingPos = 0;
+    let endingStarted = false;
+
+    function runEndingTypewriter() {
+      if (endingStarted) return;
+      endingStarted = true;
+      const el = document.getElementById("ending-typewriter");
+
+      const timer = setInterval(() => {
+        if (endingPos < endingText.length) {
+          el.textContent += endingText.charAt(endingPos);
+          endingPos++;
+        } else {
+          clearInterval(timer);
+        }
+      }, 48);
+    }
+
+    // =========================================================================
+    // 3. LIVE ELAPSED TIME COUNTER SEJAK 19 JUNI 2026
+    // =========================================================================
+    const june19Start = new Date("2026-06-19T16:04:00+07:00").getTime();
+
+    function refreshElapsedCounter() {
+      const diffMs = Math.max(0, Date.now() - june19Start);
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diffMs % (1000 * 60)) / 1000);
+
+      document.getElementById("elapsed-days").textContent = String(days);
+      document.getElementById("elapsed-hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("elapsed-mins").textContent = String(mins).padStart(2, "0");
+      document.getElementById("elapsed-secs").textContent = String(secs).padStart(2, "0");
+    }
+
+    // =========================================================================
+    // 4. FULL-SCREEN SCROLL-SNAP & SIDE DOT NAVIGATION
+    // =========================================================================
+    const scrollerEl = document.getElementById("story-scroller");
+    const slideElements = Array.from(document.querySelectorAll(".story-slide"));
+    const dotPills = Array.from(document.querySelectorAll(".dot-pill"));
+    const badgeTextEl = document.getElementById("slide-badge-text");
+    const progressBarEl = document.getElementById("scroll-progress-bar");
+
+    function scrollToSlide(index) {
+      if (slideElements[index]) {
+        slideElements[index].scrollIntoView({ behavior: "smooth" });
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          const idx = slideElements.indexOf(entry.target);
+
+          badgeTextEl.textContent = entry.target.getAttribute("data-badge") || `Slide ${idx}`;
+          const pct = (idx / Math.max(1, slideElements.length - 1)) * 100;
+          progressBarEl.style.width = `${pct}%`;
+
+          dotPills.forEach((dot, i) => {
+            if (i === idx) {
+              dot.className = "dot-pill w-2.5 h-2.5 rounded-full bg-sky-700 scale-125 transition-all";
+            } else {
+              dot.className = "dot-pill w-2.5 h-2.5 rounded-full bg-slate-900/25 hover:bg-sky-700/60 transition-all";
+            }
+          });
+
+          if (idx === slideElements.length - 1) {
+            runEndingTypewriter();
+          }
+        }
+      });
+    }, {
+      root: scrollerEl,
+      threshold: 0.52
+    });
+
+    slideElements.forEach((slide) => observer.observe(slide));
+
+    // =========================================================================
+    // 5. SONG PLAYER: "her - JVKE feat. Annika Wells" (+ SYNTH FALLBACK)
+    // =========================================================================
+    const SONG_TITLE = "her — JVKE feat. Annika Wells";
+    const audioEl = document.getElementById("bg-song-audio");
+    let audioContext = null;
+    let chordInterval = null;
+    let isSongPlaying = false;
+
+    function hasExternalAudioSource() {
+      if (!audioEl) return false;
+      if (audioEl.currentSrc && audioEl.currentSrc.trim() !== "") return true;
+      const sourceChild = audioEl.querySelector("source");
+      return Boolean(sourceChild && sourceChild.getAttribute("src") && sourceChild.getAttribute("src").trim() !== "");
+    }
+
+    function playSoftFallbackChord(frequencies) {
+      if (!audioContext) return;
+      const now = audioContext.currentTime;
+      frequencies.forEach((freq, idx) => {
+        const osc = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.025, now + idx * 0.14 + 0.4);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 3.4);
+
+        osc.connect(gain);
+        gain.connect(audioContext.destination);
+        osc.start(now + idx * 0.14);
+        osc.stop(now + idx * 0.14 + 3.5);
+      });
+    }
+
+    function startFallbackSynth() {
+      try {
+        if (!audioContext) {
+          audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioContext.state === "suspended") {
+          audioContext.resume();
+        }
+        const chords = [
+          [261.63, 329.63, 392.00, 493.88],
+          [220.00, 261.63, 329.63, 392.00],
+          [174.61, 220.00, 261.63, 349.23],
+          [196.00, 246.94, 293.66, 392.00]
+        ];
+        let step = 0;
+        clearInterval(chordInterval);
+        playSoftFallbackChord(chords[0]);
+        chordInterval = setInterval(() => {
+          step = (step + 1) % chords.length;
+          playSoftFallbackChord(chords[step]);
+        }, 3700);
+      } catch (err) {
+        console.warn("Audio fallback tidak dapat dimulai:", err);
+      }
+    }
+
+    async function startSongPlayback() {
+      if (isSongPlaying) return;
+      if (hasExternalAudioSource()) {
+        try {
+          await audioEl.play();
+          isSongPlaying = true;
+          document.getElementById("song-icon").textContent = "🎶";
+          document.getElementById("song-label").textContent = SONG_TITLE;
+          return;
+        } catch (err) {
+          console.warn("Gagal memutar file audio eksternal, memakai nada latar:", err);
+        }
+      }
+      startFallbackSynth();
+      isSongPlaying = true;
+      document.getElementById("song-icon").textContent = "🎶";
+      document.getElementById("song-label").textContent = SONG_TITLE;
+    }
+
+    function pauseSongPlayback() {
+      if (audioEl && !audioEl.paused) {
+        audioEl.pause();
+      }
+      clearInterval(chordInterval);
+      isSongPlaying = false;
+      document.getElementById("song-icon").textContent = "🔇";
+      document.getElementById("song-label").textContent = `Paused • ${SONG_TITLE}`;
+    }
+
+    function toggleSongPlayback() {
+      if (isSongPlaying) {
+        pauseSongPlayback();
+      } else {
+        startSongPlayback();
+      }
+    }
+
+    // =========================================================================
+    // 6. FLOATING HEART & STAR PARTICLE CELEBRATION EFFECT
+    // =========================================================================
+    function triggerCelebration() {
+      const particles = ["🩵", "💙", "✨", "☁️", "⭐", "🫧"];
+      const captionEl = document.getElementById("celebration-caption");
+      captionEl.textContent = "Sampai jumpa di cerita-cerita seru berikutnya, Husna! 🩵✨";
+
+      for (let i = 0; i < 36; i++) {
+        setTimeout(() => {
+          const item = document.createElement("div");
+          item.className = "celebration-float text-xl sm:text-2xl";
+          item.textContent = particles[Math.floor(Math.random() * particles.length)];
+          item.style.left = `${Math.random() * 94 + 2}vw`;
+          item.style.animationDuration = `${(Math.random() * 1.8 + 2.8).toFixed(2)}s`;
+          document.body.appendChild(item);
+
+          setTimeout(() => {
+            item.remove();
+          }, 4500);
+        }, i * 75);
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderPinSlots();
+      refreshElapsedCounter();
+      setInterval(refreshElapsedCounter, 1000);
+      if (slideElements[0]) {
+        slideElements[0].classList.add("is-visible");
+      }
+    });
+  </script>
+</body>
+</html>
