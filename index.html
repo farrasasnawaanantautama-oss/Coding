@@ -1001,17 +1001,39 @@
     // =========================================================================
     // 5. SONG PLAYER: "her - JVKE feat. Annika Wells" (+ SYNTH FALLBACK)
     // =========================================================================
-    const SONG_TITLE = "her — JVKE feat. Annika Wells";
+const SONG_TITLE = "Kita Lewati Berdua - Overnight";
+    const START_TIME_SECONDS = 146; // Menit 2:26
     const audioEl = document.getElementById("bg-song-audio");
     let audioContext = null;
     let chordInterval = null;
     let isSongPlaying = false;
+    let hasSeekedToStart = false;
 
     function hasExternalAudioSource() {
       if (!audioEl) return false;
       if (audioEl.currentSrc && audioEl.currentSrc.trim() !== "") return true;
       const sourceChild = audioEl.querySelector("source");
       return Boolean(sourceChild && sourceChild.getAttribute("src") && sourceChild.getAttribute("src").trim() !== "");
+    }
+
+    function seekToStartTimestamp() {
+      if (!audioEl) return;
+      const applySeek = () => {
+        const targetTime = Number.isFinite(audioEl.duration) && audioEl.duration > 0
+          ? Math.min(START_TIME_SECONDS, Math.max(0, audioEl.duration - 0.5))
+          : START_TIME_SECONDS;
+        try {
+          audioEl.currentTime = targetTime;
+        } catch (err) {
+          console.warn("Tidak dapat mengatur posisi awal audio:", err);
+        }
+      };
+
+      if (audioEl.readyState >= 1) {
+        applySeek();
+      } else {
+        audioEl.addEventListener("loadedmetadata", applySeek, { once: true });
+      }
     }
 
     function playSoftFallbackChord(frequencies) {
@@ -1064,10 +1086,14 @@
       if (isSongPlaying) return;
       if (hasExternalAudioSource()) {
         try {
+          if (!hasSeekedToStart || audioEl.currentTime < START_TIME_SECONDS) {
+            seekToStartTimestamp();
+            hasSeekedToStart = true;
+          }
           await audioEl.play();
           isSongPlaying = true;
           document.getElementById("song-icon").textContent = "🎶";
-          document.getElementById("song-label").textContent = SONG_TITLE;
+          document.getElementById("song-label").textContent = `${SONG_TITLE} • 01:14`;
           return;
         } catch (err) {
           console.warn("Gagal memutar file audio eksternal, memakai nada latar:", err);
@@ -1076,7 +1102,7 @@
       startFallbackSynth();
       isSongPlaying = true;
       document.getElementById("song-icon").textContent = "🎶";
-      document.getElementById("song-label").textContent = SONG_TITLE;
+      document.getElementById("song-label").textContent = `${SONG_TITLE} • 01:14`;
     }
 
     function pauseSongPlayback() {
@@ -1096,7 +1122,7 @@
         startSongPlayback();
       }
     }
-
+  
     // =========================================================================
     // 6. FLOATING HEART & STAR PARTICLE CELEBRATION EFFECT
     // =========================================================================
