@@ -245,7 +245,7 @@
   </div>
 
   <!-- Tombol Toggle Lagu: her - JVKE feat. Annika Wells (Kanan Atas) -->
-  <button type="button" onclick="toggleSongPlayback()" title="her - JVKE feat. Annika Wells" class="fixed top-3.5 right-3.5 sm:right-5 z-40 px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white border border-sky-300 backdrop-blur-md text-xs font-bold text-sky-950 flex items-center gap-2 shadow-md transition active:scale-95 max-w-[210px] sm:max-w-xs">
+  <button type="button" onclick="toggleSongPlayback()" title="Kita Lewati Berdua - Overnight" class="fixed top-3.5 right-3.5 sm:right-5 z-40 px-3.5 py-1.5 rounded-full bg-white/85 hover:bg-white border border-sky-300 backdrop-blur-md text-xs font-bold text-sky-950 flex items-center gap-2 shadow-md transition active:scale-95 max-w-[210px] sm:max-w-xs">
     <span id="song-icon">🎵</span>
     <span id="song-label" class="truncate">her — JVKE feat. Annika Wells</span>
   </button>
@@ -1093,7 +1093,7 @@ const SONG_TITLE = "Kita Lewati Berdua - Overnight";
           await audioEl.play();
           isSongPlaying = true;
           document.getElementById("song-icon").textContent = "🎶";
-          document.getElementById("song-label").textContent = `${SONG_TITLE} • 01:14`;
+          document.getElementById("song-label").textContent = `${SONG_TITLE} • 02:26`;
           return;
         } catch (err) {
           console.warn("Gagal memutar file audio eksternal, memakai nada latar:", err);
@@ -1102,7 +1102,7 @@ const SONG_TITLE = "Kita Lewati Berdua - Overnight";
       startFallbackSynth();
       isSongPlaying = true;
       document.getElementById("song-icon").textContent = "🎶";
-      document.getElementById("song-label").textContent = `${SONG_TITLE} • 01:14`;
+      document.getElementById("song-label").textContent = `${SONG_TITLE} • 02:26`;
     }
 
     function pauseSongPlayback() {
