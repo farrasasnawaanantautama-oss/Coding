@@ -219,14 +219,6 @@
           ⌫
         </button>
       </div>
-
-      <!-- Tombol Hint yang mengisi 190626 secara otomatis -->
-      <div class="mt-4">
-        <button type="button" onclick="fillPinHint()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400 text-xs font-semibold text-sky-900 transition active:scale-95">
-          <span>💡 Hint</span>
-          <span class="text-sky-800/80 font-normal">• Isi otomatis (190626)</span>
-        </button>
-      </div>
     </div>
   </div>
 
@@ -844,15 +836,6 @@
       renderPinSlots();
     }
 
-    function fillPinHint() {
-      if (isUnlocked) return;
-      enteredPin = TARGET_PIN;
-      renderPinSlots();
-      document.getElementById("pin-message").className = "min-h-[20px] text-xs font-semibold text-sky-700 mb-3";
-      document.getElementById("pin-message").textContent = "Hint diterapkan (190626)...";
-      setTimeout(checkPinCode, 220);
-    }
-
     function checkPinCode() {
       const msgEl = document.getElementById("pin-message");
       const cardEl = document.getElementById("pin-card");
@@ -874,7 +857,7 @@
         }, 650);
       } else {
         msgEl.className = "min-h-[20px] text-xs font-semibold text-rose-600 mb-3";
-        msgEl.textContent = "PIN kurang tepat! Coba lagi atau tekan tombol Hint.";
+        msgEl.textContent = "PIN kurang tepat! Coba ingat ingat lagi.";
         cardEl.classList.remove("shake-card");
         void cardEl.offsetWidth;
         cardEl.classList.add("shake-card");
